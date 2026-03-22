@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUT Editor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <h1>LUT Editor</h1>
+
+      <div id="upload-area">
+        <input type="file" id="file-input" accept="image/*">
+        <label for="file-input">Load Image</label>
+      </div>
+
+      <div id="curves-panel">
+        <div class="curve-tabs">
+          <button class="tab active" data-channel="master">Master</button>
+          <button class="tab" data-channel="r">R</button>
+          <button class="tab" data-channel="g">G</button>
+          <button class="tab" data-channel="b">B</button>
+        </div>
+        <svg id="curve-svg" viewBox="0 0 256 256"></svg>
+      </div>
+
+      <div id="actions">
+        <button id="export-btn">Export .cube</button>
+        <button id="save-preset">Save Preset</button>
+        <button id="load-preset">Load Preset</button>
+      </div>
+    </aside>
+
+    <main id="preview-area">
+      <canvas id="canvas"></canvas>
+    </main>
+  </div>
+
+  <script src="js/curves.js"></script>
+  <script src="js/canvas.js"></script>
+  <script src="js/lut.js"></script>
+  <script src="js/presets.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
